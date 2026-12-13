@@ -1,0 +1,54 @@
+# egress-rotator 0.1.0 — annotated starter config
+# Start here: one direct egress. Add your own egresses as you go.
+
+listen = "127.0.0.1:1080"           # SOCKS5 listener (keep loopback unless you know why)
+metrics_listen = "127.0.0.1:9100"   # /dashboard, /metrics, /metrics.json
+probe = "1.1.1.1:443"               # health-check target, reached through each egress
+health_interval_secs = 30
+policy = "random"                   # random | sticky | domain
+
+# license_file = "license.key"      # required by release builds — see README
+
+[[egress]]
+id = "direct"
+kind = "bind"
+addr = ""                           # empty = OS default source address
+
+# --- Example: an upstream SOCKS5 server you operate -------------------------
+# [[egress]]
+# id = "upstream-sg"
+# kind = "upstream"
+# addr = "10.0.0.5:1080"
+# username = "user"
+# password = "pass"
+# geo = "SG"
+# asn = "AS64500"
+
+# --- Example: one of several addresses on a multi-homed host ---------------
+# [[egress]]
+# id = "local-2"
+# kind = "bind"
+# addr = "203.0.113.10"
+
+# --- Example: source selection inside an IPv6 /64 routed to this host ------
+# (probe must then be an IPv6 target, e.g. "[2606:4700:4700::1111]:443")
+# [[egress]]
+# id = "v6"
+# kind = "ipv6"
+# addr = "2001:db8:abcd:1234::/64"
+
+[rules]
+# "example.com" = "upstream-sg"     # longest-suffix match wins
+
+# [auth]
+# rate_limit_per_sec = 5
+# rate_limit_burst = 10
+# quota_window_secs = 86400
+#
+# [[auth.users]]
+# username = "team-a"
+# password = "change-me"
+# egress = ["direct"]               # ACL: allowed egress ids (empty = all)
+# targets = ["example.com", "10.0.0.0/8"]
+# rate_limit_per_sec = 2
+# quota_bytes = 1000000000

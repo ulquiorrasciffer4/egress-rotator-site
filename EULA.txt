@@ -1,0 +1,56 @@
+EGRESS-ROTATOR — END-USER LICENSE AGREEMENT
+==========================================
+
+Vendor: egress-rotator (sold by the operator of the product page you purchased from)
+Governing law: Republic of Indonesia
+
+1. LICENSE GRANT
+Vendor grants you a non-exclusive, non-transferable, perpetual license to install
+and run one instance of the software per license key purchased ("Node"), for your
+own internal or commercial use. The software is licensed, not sold.
+
+2. WHAT IS NOT INCLUDED
+No IP addresses, proxies, residential or datacenter bandwidth, traffic allowance,
+hosting, or server access. You supply your own egress sources (upstream SOCKS5
+servers you operate, addresses assigned to you, or an IPv6 prefix routed to you).
+
+3. RESTRICTIONS
+You may not copy, distribute, sublicense, rent or resell the software or keys;
+remove copyright or license notices; reverse engineer or decompile it except where
+such restriction is prohibited by law; or use it to gain unauthorised access, to
+conduct fraud, spam or attacks, or in breach of the terms of the services you
+contact.
+
+4. ACCEPTABLE USE
+You are responsible for the traffic through your installation and must be entitled
+to every network, address and upstream you route through, and must comply with the
+law and the terms of the destinations you contact.
+
+5. KEYS
+Keys are bound to one Node, verified offline, and must be kept private. Lost keys
+may be reissued on request. Moving a key to a replacement machine is allowed once
+per twelve months.
+
+6. UPDATES AND SUPPORT
+Minor updates within the same major version are provided at Vendor's discretion.
+Support is by email.
+
+7. WARRANTY DISCLAIMER
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NON-INFRINGEMENT.
+
+8. LIMITATION OF LIABILITY
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, VENDOR IS NOT LIABLE FOR INDIRECT,
+INCIDENTAL, SPECIAL OR CONSEQUENTIAL DAMAGES. TOTAL LIABILITY IS LIMITED TO THE
+AMOUNT PAID FOR THE LICENSE IN THE TWELVE MONTHS BEFORE THE CLAIM.
+
+9. TERM
+Effective until terminated. Terminates automatically on breach; on termination you
+must stop using the software and delete your copies and keys.
+
+10. REFUNDS
+See the refund policy published on the product site; where a payment platform is
+the merchant of record, that platform processes the refund.
+
+Contact: ulquiorra.sciffer4@gmail.com
