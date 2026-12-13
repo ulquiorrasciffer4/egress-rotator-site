@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · egress-rotator</title>
+<meta name="description" content="Privacy notice for the egress-rotator website and software: no analytics, no telemetry, no traffic data.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true"></span><a href="./">egress-rotator</a>
+    <nav><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="license.html">License</a></nav>
+  </div>
+</header>
+<main class="legal">
+  <h1>Privacy notice</h1>
+  <p class="meta">Version 1.0 · effective 13 December 2026</p>
+
+  <h2>The software</h2>
+  <ul>
+    <li>No telemetry, no analytics, no usage reporting, no licensing server call.</li>
+    <li>License keys are verified locally with an Ed25519 public key embedded in the binary.</li>
+    <li>Logs, metrics, and configuration stay on your machine.</li>
+    <li>The only outbound requests are the ones you configure yourself: health probes, upstream connections, and — if you set <code>update_check_url</code> — a version manifest fetch.</li>
+  </ul>
+
+  <h2>This website</h2>
+  <ul>
+    <li>Static pages, no cookies, no analytics, no third-party scripts, no fonts or assets loaded from other domains.</li>
+    <li>Hosting is provided by GitHub Pages; GitHub records standard request logs (IP address, user agent, requested path) under its own privacy statement.</li>
+    <li>The order and contact links use your own mail client. Nothing is submitted to a form on this site.</li>
+  </ul>
+
+  <h2>What we hold when you buy</h2>
+  <ul>
+    <li>The name, email, company (if given), node count, and issue/expiry dates that make up your license record. This is needed to reissue keys and prove entitlement.</li>
+    <li>Correspondence you send us by email.</li>
+    <li>If you pay by card through a payment platform, that platform processes the payment and holds your card data — we never see it.</li>
+  </ul>
+
+  <h2>Retention and your rights</h2>
+  <p>License records are kept for as long as the license is valid plus twelve months, then deleted unless law requires longer. You can ask for a copy, a correction, or deletion of your record by email; deletion of the record means the key can no longer be reissued.</p>
+
+  <h2>Contact</h2>
+  <p><a href="mailto:ulquiorra.sciffer4@gmail.com">ulquiorra.sciffer4@gmail.com</a></p>
+</main>
+<footer>
+  <div class="links"><a href="./">Home</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="license.html">License delivery</a></div>
+  © 2026 egress-rotator.
+</footer>
+</body>
+</html>

@@ -1,175 +1,133 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>egress-rotator · pricing</title>
-<meta name="description" content="Self-hosted SOCKS5 egress rotation engine: IP rotation, per-user ACL, real-time byte quotas, UDP ASSOCIATE, dashboard, and Prometheus metrics. One license, no per-GB fees.">
+<title>egress-rotator · SOCKS5 egress control plane</title>
+<meta name="description" content="Self-hosted SOCKS5 gateway for multi-egress routing: health-checked failover, per-user ACL, byte quotas, UDP relay, and Prometheus metrics. One license, no per-GB fees.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="egress-rotator · One SOCKS5 front door, many egress paths">
-<meta property="og:description" content="Rust-based egress rotation engine: IPv6 /64 rotation, sticky sessions, per-user ACL, real-time quotas, UDP, dashboard & Prometheus. $25 one-time per node.">
+<meta property="og:title" content="egress-rotator · Every egress under control">
+<meta property="og:description" content="Self-hosted network software: one SOCKS5 gateway in front of the egress paths you already run, with access control, quotas, and metrics. $25 one-time per node.">
 <meta property="og:image" content="dashboard.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="egress-rotator · One SOCKS5 front door, many egress paths">
-<meta name="twitter:description" content="Rust-based egress rotation engine: IPv6 /64 rotation, sticky sessions, per-user ACL, real-time quotas, UDP, dashboard & Prometheus. $25 one-time per node.">
+<meta name="twitter:title" content="egress-rotator · Every egress under control">
+<meta name="twitter:description" content="Self-hosted SOCKS5 gateway: failover, per-user ACL, byte quotas, UDP relay, Prometheus metrics. $25 one-time per node.">
 <meta name="twitter:image" content="dashboard.png">
 <meta name="theme-color" content="#070b14">
-<style>
-:root {
-  color-scheme: dark;
-  --bg: #070b14;
-  --panel: #0d1424;
-  --panel-2: #111a2e;
-  --line: #1e2a44;
-  --text: #e6edf7;
-  --muted: #8296b4;
-  --ok: #34d399;
-  --accent: #38bdf8;
-  --accent-2: #818cf8;
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; min-height: 100vh;
-  font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: var(--text);
-  background:
-    radial-gradient(1200px 600px at 20% -10%, #14224a 0%, transparent 60%),
-    radial-gradient(900px 500px at 90% 0%, #1b1436 0%, transparent 55%),
-    var(--bg);
-}
-header, main, footer { max-width: 860px; margin: 0 auto; padding: 0 24px; }
-header { padding-top: 40px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .3px; }
-.brand .mark {
-  width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-}
-h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.15; margin: 28px 0 10px; letter-spacing: -.5px; }
-.lead { color: var(--muted); max-width: 640px; margin: 0; }
-
-.plan {
-  position: relative; margin: 36px 0 10px;
-  background: linear-gradient(180deg, var(--panel-2), var(--panel));
-  border: 1px solid #2e4a7a; border-radius: 18px; padding: 26px;
-  box-shadow: 0 0 0 1px #2e4a7a, 0 24px 60px -30px #38bdf8;
-}
-.tag {
-  position: absolute; top: -11px; left: 26px;
-  font-size: 11px; letter-spacing: .6px; text-transform: uppercase;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  color: #06101f; font-weight: 700; padding: 3px 10px; border-radius: 999px;
-}
-.plan h2 { margin: 0; font-size: 17px; }
-.price { font-size: 44px; font-weight: 700; margin: 12px 0 2px; letter-spacing: -1px; }
-.price span { font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
-.plan p { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
-.included { list-style: none; margin: 0 0 22px; padding: 0; font-size: 14px; columns: 2; column-gap: 28px; }
-.included li { padding: 5px 0 5px 22px; position: relative; color: #c7d3e6; break-inside: avoid; }
-.included li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
-.cta {
-  display: block; text-align: center; text-decoration: none; font-weight: 600; font-size: 15px;
-  padding: 12px 16px; border-radius: 10px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #06101f;
-  transition: filter .15s ease;
-}
-.cta:hover { filter: brightness(1.08); }
-.shot { margin: 36px 0 0; }
-.shot img {
-  display: block; width: 100%; height: auto;
-  border-radius: 16px; background: var(--panel);
-  border: 1px solid var(--line); box-shadow: 0 30px 80px -40px #000;
-}
-.shot figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: 12px; }
-.small { font-size: 12px; color: var(--muted); margin-top: 12px; text-align: center; }
-
-.faq { margin: 44px 0 40px; }
-h2.section { font-size: 20px; margin: 0 0 14px; }
-.table-wrap {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 13px; }
-th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { color: var(--muted); font-weight: 600; }
-td:first-child { color: #c7d3e6; }
-td.us { color: var(--text); font-weight: 500; }
-.compare { margin: 44px 0 0; }
-.compare .lead { margin-bottom: 14px; font-size: 14px; }
-.why { margin: 44px 0 0; }
-.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
-.feature { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 16px; }
-.feature h3 { margin: 0 0 6px; font-size: 15px; }
-.feature p { margin: 0; color: var(--muted); font-size: 13px; }
-.bench { min-width: 440px; }
-.bench th, .bench td { text-align: center; }
-.bench td:first-child, .bench th:first-child { text-align: left; }
-.faq details {
-  border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px;
-  background: var(--panel);
-  transition: border-color .2s ease;
-}
-.faq details[open] {
-  border-color: #2e4a7a;
-}
-.faq summary { cursor: pointer; font-weight: 600; }
-.faq p { color: var(--muted); margin: 10px 0 0; font-size: 14px; }
-footer { padding: 30px 24px 50px; color: var(--muted); font-size: 12px; }
-a { color: var(--accent); }
-@media (max-width: 560px) {
-  header, main, footer { padding-left: 16px; padding-right: 16px; }
-  .plan { padding: 22px 18px; }
-  .included { columns: 1; }
-}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <header>
-  <div class="brand"><span class="mark" aria-hidden="true"></span>egress-rotator</div>
-  <h1>One SOCKS5 front door.<br>Many egress paths.</h1>
-  <p class="lead">A self-hosted egress rotation engine: IP rotation, per-user ACL, quotas, UDP, dashboard, and Prometheus metrics. One license, no per-GB fees.</p>
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <a href="./">egress-rotator</a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+  <h1>One SOCKS5 gateway.<br>Every egress under control.</h1>
+  <p class="lead">Self-hosted network software for teams whose outbound traffic leaves through more than one path. Put one SOCKS5 endpoint in front of the egress sources you already operate, and get selection policy, per-user access control, byte accounting, failover, and metrics — from a single 5.8 MB binary.</p>
 </header>
 
 <main>
-  <div class="plan">
+  <div class="plan" id="pricing">
     <span class="tag">Full license</span>
     <h2>egress-rotator</h2>
     <div class="price">$25 <span>one-time · 1 node</span></div>
-    <p>Every engine feature, minor updates, and documentation. No subscription.</p>
+    <p>Every engine feature, minor updates, and documentation. No subscription, no per-GB fee.</p>
     <ul class="included">
       <li>SOCKS5 TCP + UDP ASSOCIATE</li>
-      <li>Egress upstream / bind / IPv6 /64</li>
-      <li>Random, sticky, and domain-rule rotation</li>
-      <li>Auth, rate limit, ACL per user</li>
-      <li>Byte quota with real-time enforcement</li>
-      <li>Dashboard + Prometheus</li>
-      <li>Health check &amp; failover</li>
-      <li>Update check &amp; documentation</li>
+      <li>Egress: upstream chain, bind address, IPv6 /64</li>
+      <li>Selection: random, sticky, domain rules</li>
+      <li>Per-user auth, ACL, rate limit</li>
+      <li>Byte quota enforced mid-transfer</li>
+      <li>Health checks with failover</li>
+      <li>Dashboard + Prometheus metrics</li>
+      <li>Offline license key, no phone-home</li>
     </ul>
-    <a class="cta" href="#beli" data-open-target="beli">Buy license</a>
-    <div class="small">Per-node license. Need more nodes or a white-label build? <a href="#kontak">Contact us</a>.</div>
+    <a class="cta" href="mailto:ulquiorra.sciffer4@gmail.com?subject=License%20order%20%E2%80%94%20egress-rotator%20(1%20node)&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20order%20egress-rotator.%0A%0AName%2Fcompany%3A%0ANodes%3A%0ACountry%3A%0AUse%20case%20(one%20line)%3A%0A%0APlease%20send%20the%20invoice.%0A">Order license (invoice)</a>
+    <a class="cta secondary" href="#how">How it works</a>
+    <div class="small">Invoices are issued within one business day; card checkout is being enabled. 14-day refund policy — see <a href="refund.html">refunds</a>. Need more nodes, OEM, or a white-label build? <a href="mailto:ulquiorra.sciffer4@gmail.com?subject=OEM%20%2F%20multi-node%20enquiry">Contact us</a>.</div>
   </div>
 
   <figure class="shot">
     <img src="dashboard.png" width="1400" height="860" alt="egress-rotator dashboard: per-egress cards with health status, throughput, connections, and bytes" loading="lazy">
-    <figcaption>Built-in dashboard: status, throughput, and per-egress metrics.</figcaption>
+    <figcaption>Built-in dashboard: health, throughput, and per-egress counters.</figcaption>
   </figure>
 
-  <section class="why">
-    <h2 class="section">Why Rust, and why it matters for you</h2>
+  <section class="block" id="how">
+    <h2 class="section">How it works</h2>
+    <div class="why-grid">
+      <div class="feature">
+        <h3>1 · You bring the egresses</h3>
+        <p>Upstream SOCKS5 servers you run, extra addresses bound on a multi-homed host, or an IPv6 /64 routed to your own machine. Nothing is supplied by us.</p>
+      </div>
+      <div class="feature">
+        <h3>2 · One endpoint in front</h3>
+        <p>Clients connect to a single SOCKS5 listener with RFC 1929 auth. The gateway picks an egress per connection according to your policy and the user's ACL.</p>
+      </div>
+      <div class="feature">
+        <h3>3 · Accounting and failover</h3>
+        <p>Periodic probes remove dead egresses from selection. Bytes are counted per user against a rolling quota, and transfers are cut in real time when the quota is spent.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Component</th><th scope="col">What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Inbound</td><td class="us">SOCKS5 CONNECT + UDP ASSOCIATE, optional user auth, token-bucket rate limit</td></tr>
+          <tr><td>Selection</td><td class="us">random, sticky per client, or longest-suffix domain rules — restricted to the user's allowed egresses</td></tr>
+          <tr><td>Egress kinds</td><td class="us">upstream SOCKS5 (with auth), bound local address, IPv6 /64 source selection</td></tr>
+          <tr><td>Enforcement</td><td class="us">per-user target ACL (domain, IP, CIDR), byte quota per window, live cut-off</td></tr>
+          <tr><td>Observability</td><td class="us">/dashboard, /metrics (Prometheus), /metrics.json</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="section">What this is — and what it is not</h2>
+    <div class="split">
+      <div class="card">
+        <h3>This is</h3>
+        <ul>
+          <li>Software you install on your own server</li>
+          <li>A gateway for egress paths you already own or rent</li>
+          <li>Access control, quotas, and metrics for shared outbound traffic</li>
+          <li>A single binary with an offline license key</li>
+        </ul>
+      </div>
+      <div class="card no">
+        <h3>This is not</h3>
+        <ul>
+          <li>A VPN or a hosted proxy service</li>
+          <li>IP addresses, residential bandwidth, or traffic sold per GB</li>
+          <li>Server access, managed hosting, or a subscription</li>
+          <li>Anything that routes through our infrastructure — we never see your traffic</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small">Acceptable use: you must be entitled to use the networks, addresses, and upstreams you route through, and must comply with the terms of the destinations you contact. See <a href="terms.html">terms</a>.</p>
+  </section>
+
+  <section class="block">
+    <h2 class="section">Why Rust, and why it matters here</h2>
     <div class="why-grid">
       <div class="feature">
         <h3>Safe in front of the internet</h3>
         <p>Rust rejects buffer overflows and data races at compile time. A gateway that processes untrusted packets must not be an exploit entry point.</p>
       </div>
       <div class="feature">
-        <h3>One 5.3 MB binary</h3>
-        <p>Tanpa Node, JVM, atau Python. Copy, run, done — small enough for the cheapest VPS.</p>
+        <h3>One 5.8 MB binary</h3>
+        <p>No Node, JVM, or Python at runtime. Copy, run, done — small enough for the cheapest VPS.</p>
       </div>
       <div class="feature">
         <h3>Low memory, stable latency</h3>
-        <p>No garbage collector. Each connection is just an async task with small buffers.</p>
+        <p>No garbage collector. Each connection is an async task with small buffers.</p>
       </div>
       <div class="feature">
         <h3>Real concurrency</h3>
@@ -182,88 +140,100 @@ a { color: var(--accent); }
           <tr><th scope="col">Parallel connections</th><th scope="col">1</th><th scope="col">10</th><th scope="col">100</th></tr>
         </thead>
         <tbody>
-          <tr><td>Throughput (loopback, laptop)</td><td>~115 MiB/s</td><td>~535 MiB/s</td><td>~490 MiB/s</td></tr>
+          <tr><td>Throughput (loopback)</td><td>~115 MiB/s</td><td>~535 MiB/s</td><td>~490 MiB/s</td></tr>
           <tr><td>With ACL + quota enabled</td><td>~110 MiB/s</td><td>~490 MiB/s</td><td>~525 MiB/s</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">Measured with the <code>bench</code> example in the repo (release build, loopback echo). Not a fastest claim: on real networks, upstream bandwidth is the limit.</p>
+    <p class="small">Measured with the <code>bench</code> example (release build, loopback echo). Not a fastest claim: on real networks, upstream bandwidth is the limit.</p>
   </section>
 
-  <section class="compare">
-    <h2 class="section">Why not the free ones?</h2>
-    <p class="lead">GOST/3proxy are great proxy engines, and Proxifier is a mature desktop client. The difference: they give you primitives; egress-rotator gives you a product assembled for shared egress operations.</p>
+  <section class="block">
+    <h2 class="section">How it compares</h2>
+    <p class="lead">GOST and 3proxy are excellent proxy engines; Proxifier is a mature desktop client. The difference is scope: they give you primitives, this gives you the user-facing layer — access control, quotas, health checks, and metrics — in one process.</p>
     <div class="table-wrap">
       <table>
         <thead>
           <tr><th scope="col">Feature</th><th scope="col">egress-rotator</th><th scope="col">GOST / 3proxy</th><th scope="col">Proxifier</th></tr>
         </thead>
         <tbody>
-          <tr><td>Shape</td><td class="us">Gateway SOCKS5 server</td><td>Engine proxy server</td><td>Desktop proxy client</td></tr>
-          <tr><td>Pool rotation, sticky, domain rules</td><td class="us">Built in</td><td>Assembled manually</td><td>Per-app rules</td></tr>
-          <tr><td>Auth, ACL per user, kuota, rate limit</td><td class="us">Built in</td><td>None</td><td>None</td></tr>
-          <tr><td>UDP ASSOCIATE relay</td><td class="us">Built in (including upstream)</td><td>Depends on setup</td><td>Client side</td></tr>
+          <tr><td>Shape</td><td class="us">SOCKS5 gateway server</td><td>Proxy engine</td><td>Desktop client</td></tr>
+          <tr><td>Egress selection policies</td><td class="us">Built in</td><td>Assembled manually</td><td>Per-app rules</td></tr>
+          <tr><td>Per-user auth, ACL, quota, rate limit</td><td class="us">Built in</td><td>None</td><td>None</td></tr>
+          <tr><td>UDP ASSOCIATE relay</td><td class="us">Built in (incl. through upstreams)</td><td>Depends on setup</td><td>Client side</td></tr>
           <tr><td>Dashboard + Prometheus</td><td class="us">Built in</td><td>None</td><td>None</td></tr>
-          <tr><td>Rotasi IPv6 /64</td><td class="us">Built in</td><td>Manual</td><td>Not applicable</td></tr>
+          <tr><td>IPv6 /64 source selection</td><td class="us">Built in</td><td>Manual</td><td>Not applicable</td></tr>
           <tr><td>Price</td><td class="us">$25 one-time</td><td>Free</td><td>$39.95 one-time</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">Brief comparison; OSS capabilities depend on configuration. The egress-rotator core engine is written in Rust, its dashboard is static HTML/JS.</p>
+    <p class="small">Brief comparison; open-source capabilities depend on configuration.</p>
   </section>
 
-  <section class="faq">
+  <section class="block">
+    <h2 class="section">Requirements</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col">Detail</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Platform</td><td class="us">Windows x86-64 (shipped build), Linux x86-64 (build from source)</td></tr>
+          <tr><td>Runtime</td><td class="us">None — single native executable</td></tr>
+          <tr><td>Config</td><td class="us">One TOML file; per-user ACLs, quotas, probe target</td></tr>
+          <tr><td>Egress sources</td><td class="us">Your own: upstream SOCKS5, extra local addresses, or an IPv6 prefix you control</td></tr>
+          <tr><td>License</td><td class="us">Offline Ed25519 key, one node per key, verified with <code>--check-license</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="faq block" id="faq">
     <h2 class="section">Frequently asked questions</h2>
-    <details>
-      <summary>Is this a proxy service?</summary>
-      <p>No. This is an engine/control plane you run on your own server. Egress IPs still come from your upstreams, EIPs, IPv6, or proxies.</p>
+    <details open>
+      <summary>Is this a VPN or a proxy service?</summary>
+      <p>Neither. It is software you install on infrastructure you already control. It does not sell, host, or relay IP addresses, and your traffic never passes through us — the binary talks to the egress sources you configure, on your own network.</p>
     </details>
-    <details id="beli">
+    <details>
+      <summary>Where do the egress IPs come from?</summary>
+      <p>From you: upstream SOCKS5 servers you operate, additional addresses bound on a multi-homed host, or an IPv6 /64 routed to your server. The license covers the software only; bandwidth and addresses come from your own providers.</p>
+    </details>
+    <details>
       <summary>How do I buy it?</summary>
-      <p>Licenses are sold through online platforms (binary). Prices here are in USD; the sales platform decides which payment methods are available, including local currencies if supported.</p>
+      <p>Order by invoice from this page: send the pre-filled email and you get an invoice within one business day, then a license key. Card checkout is being enabled through a payment platform; when it is live, the button here will point to it.</p>
+    </details>
+    <details>
+      <summary>How is the license delivered and verified?</summary>
+      <p>You receive a <code>license.key</code> file to place next to the executable and reference as <code>license_file</code> in the config. Verify it any time with <code>egress-rotator --check-license license.key</code>. Keys are signed offline; the software never contacts a licensing server. See <a href="license.html">license delivery</a>.</p>
     </details>
     <details>
       <summary>Is source code included?</summary>
-      <p>The standard license covers binary use on 1 node. Source or white-label licenses are available separately for OEM.</p>
+      <p>The standard license covers binary use on one node. Source and white-label/OEM licenses are available separately.</p>
     </details>
     <details>
       <summary>How do updates work?</summary>
-      <p>The build can check a version manifest (notification only), or you download the latest release. Nothing is executed automatically.</p>
+      <p>You download the latest release. Optionally the build can read a version manifest you or we publish and print a notice — it never downloads or executes anything by itself.</p>
     </details>
     <details>
-      <summary>Do you offer refunds?</summary>
-      <p>Refunds follow the sales platform policy and the EULA accepted at purchase.</p>
+      <summary>Does it phone home or collect telemetry?</summary>
+      <p>No telemetry. Logs and metrics stay on your machine. The only outbound calls are the ones you configure (health probes, optional update check).</p>
+    </details>
+    <details>
+      <summary>What is the refund policy?</summary>
+      <p>14 days from purchase if the software does not work as documented and we cannot fix it, per the <a href="refund.html">refund policy</a>.</p>
     </details>
   </section>
 </main>
 
-<footer id="kontak">
-  Contact: <a href="mailto:ulquiorra.sciffer4@gmail.com">ulquiorra.sciffer4@gmail.com</a> · © 2026 egress-rotator.
+<footer>
+  <div class="links">
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="refund.html">Refunds</a>
+    <a href="license.html">License delivery</a>
+    <a href="mailto:ulquiorra.sciffer4@gmail.com">ulquiorra.sciffer4@gmail.com</a>
+  </div>
+  © 2026 egress-rotator · self-hosted software, sold under the terms on this site.
 </footer>
-
-<script>
-(function () {
-  function openTargetDetails(id) {
-    if (!id) return;
-    var el = document.getElementById(id);
-    if (el && el.tagName === "DETAILS") {
-      el.open = true;
-    }
-  }
-
-  document.querySelectorAll("[data-open-target]").forEach(function (link) {
-    link.addEventListener("click", function () {
-      openTargetDetails(link.getAttribute("data-open-target"));
-    });
-  });
-
-  if (window.location.hash) {
-    openTargetDetails(window.location.hash.slice(1));
-  }
-  window.addEventListener("hashchange", function () {
-    openTargetDetails(window.location.hash.slice(1));
-  });
-})();
-</script>
 </body>
 </html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>License delivery and activation · egress-rotator</title>
+<meta name="description" content="How an egress-rotator license is delivered after purchase, how to activate it, and how to verify or replace a key.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true"></span><a href="./">egress-rotator</a>
+    <nav><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a></nav>
+  </div>
+</header>
+<main class="legal">
+  <h1>License delivery and activation</h1>
+  <p class="meta">Version 1.0 · effective 13 December 2026</p>
+
+  <h2>What you receive</h2>
+  <ul>
+    <li>A release archive containing <code>egress-rotator.exe</code>, an annotated <code>config.toml</code>, documentation, and this license file.</li>
+    <li>A <code>license.key</code> naming the licensee, node count, issue date, and expiry (or "never").</li>
+  </ul>
+
+  <h2>When it arrives</h2>
+  <ul>
+    <li><strong>Invoice orders:</strong> invoice within one business day; the key is issued when payment clears.</li>
+    <li><strong>Card checkout:</strong> key issued automatically at checkout once the platform is live.</li>
+  </ul>
+
+  <h2>Activation</h2>
+  <p>Place <code>license.key</code> next to the executable and point the config at it:</p>
+  <pre><code>license_file = "license.key"</code></pre>
+  <p>Then verify before you start the service:</p>
+  <pre><code>egress-rotator --check-license license.key</code></pre>
+  <p>The key is verified offline against the public key compiled into the binary. No network call is made, and the license works on a server with no internet access.</p>
+
+  <h2>Nodes and replacement keys</h2>
+  <ul>
+    <li>One key per node. Running the same key on a second node is outside the license, even if the binary permits it technically.</li>
+    <li>Lost key: we reissue to the purchasing email address after verification.</li>
+    <li>Replaced machine: one free transfer per key per twelve months, on request.</li>
+    <li>More nodes, OEM, or white-label: ask for a multi-node quote.</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p><a href="mailto:ulquiorra.sciffer4@gmail.com?subject=License%20help%20%E2%80%94%20egress-rotator">ulquiorra.sciffer4@gmail.com</a></p>
+</main>
+<footer>
+  <div class="links"><a href="./">Home</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a></div>
+  © 2026 egress-rotator.
+</footer>
+</body>
+</html>
