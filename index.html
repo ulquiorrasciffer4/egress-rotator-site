@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>egress-rotator · pricing</title>
+<meta name="description" content="Self-hosted SOCKS5 egress rotation engine: IP rotation, per-user ACL, real-time byte quotas, UDP ASSOCIATE, dashboard, and Prometheus metrics. One license, no per-GB fees.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="egress-rotator · One SOCKS5 front door, many egress paths">
+<meta property="og:description" content="Rust-based egress rotation engine: IPv6 /64 rotation, sticky sessions, per-user ACL, real-time quotas, UDP, dashboard & Prometheus. $25 one-time per node.">
+<meta property="og:image" content="dashboard.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="egress-rotator · One SOCKS5 front door, many egress paths">
+<meta name="twitter:description" content="Rust-based egress rotation engine: IPv6 /64 rotation, sticky sessions, per-user ACL, real-time quotas, UDP, dashboard & Prometheus. $25 one-time per node.">
+<meta name="twitter:image" content="dashboard.png">
+<meta name="theme-color" content="#070b14">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #070b14;
+  --panel: #0d1424;
+  --panel-2: #111a2e;
+  --line: #1e2a44;
+  --text: #e6edf7;
+  --muted: #8296b4;
+  --ok: #34d399;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh;
+  font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 20% -10%, #14224a 0%, transparent 60%),
+    radial-gradient(900px 500px at 90% 0%, #1b1436 0%, transparent 55%),
+    var(--bg);
+}
+header, main, footer { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+header { padding-top: 40px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .3px; }
+.brand .mark {
+  width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.15; margin: 28px 0 10px; letter-spacing: -.5px; }
+.lead { color: var(--muted); max-width: 640px; margin: 0; }
+
+.plan {
+  position: relative; margin: 36px 0 10px;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid #2e4a7a; border-radius: 18px; padding: 26px;
+  box-shadow: 0 0 0 1px #2e4a7a, 0 24px 60px -30px #38bdf8;
+}
+.tag {
+  position: absolute; top: -11px; left: 26px;
+  font-size: 11px; letter-spacing: .6px; text-transform: uppercase;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #06101f; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+}
+.plan h2 { margin: 0; font-size: 17px; }
+.price { font-size: 44px; font-weight: 700; margin: 12px 0 2px; letter-spacing: -1px; }
+.price span { font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.plan p { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+.included { list-style: none; margin: 0 0 22px; padding: 0; font-size: 14px; columns: 2; column-gap: 28px; }
+.included li { padding: 5px 0 5px 22px; position: relative; color: #c7d3e6; break-inside: avoid; }
+.included li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
+.cta {
+  display: block; text-align: center; text-decoration: none; font-weight: 600; font-size: 15px;
+  padding: 12px 16px; border-radius: 10px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #06101f;
+  transition: filter .15s ease;
+}
+.cta:hover { filter: brightness(1.08); }
+.shot { margin: 36px 0 0; }
+.shot img {
+  display: block; width: 100%; height: auto;
+  border-radius: 16px; background: var(--panel);
+  border: 1px solid var(--line); box-shadow: 0 30px 80px -40px #000;
+}
+.shot figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: 12px; }
+.small { font-size: 12px; color: var(--muted); margin-top: 12px; text-align: center; }
+
+.faq { margin: 44px 0 40px; }
+h2.section { font-size: 20px; margin: 0 0 14px; }
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+td:first-child { color: #c7d3e6; }
+td.us { color: var(--text); font-weight: 500; }
+.compare { margin: 44px 0 0; }
+.compare .lead { margin-bottom: 14px; font-size: 14px; }
+.why { margin: 44px 0 0; }
+.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.feature { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 16px; }
+.feature h3 { margin: 0 0 6px; font-size: 15px; }
+.feature p { margin: 0; color: var(--muted); font-size: 13px; }
+.bench { min-width: 440px; }
+.bench th, .bench td { text-align: center; }
+.bench td:first-child, .bench th:first-child { text-align: left; }
+.faq details {
+  border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px;
+  background: var(--panel);
+  transition: border-color .2s ease;
+}
+.faq details[open] {
+  border-color: #2e4a7a;
+}
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq p { color: var(--muted); margin: 10px 0 0; font-size: 14px; }
+footer { padding: 30px 24px 50px; color: var(--muted); font-size: 12px; }
+a { color: var(--accent); }
+@media (max-width: 560px) {
+  header, main, footer { padding-left: 16px; padding-right: 16px; }
+  .plan { padding: 22px 18px; }
+  .included { columns: 1; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true"></span>egress-rotator</div>
+  <h1>One SOCKS5 front door.<br>Many egress paths.</h1>
+  <p class="lead">A self-hosted egress rotation engine: IP rotation, per-user ACL, quotas, UDP, dashboard, and Prometheus metrics. One license, no per-GB fees.</p>
+</header>
+
+<main>
+  <div class="plan">
+    <span class="tag">Full license</span>
+    <h2>egress-rotator</h2>
+    <div class="price">$25 <span>one-time · 1 node</span></div>
+    <p>Every engine feature, minor updates, and documentation. No subscription.</p>
+    <ul class="included">
+      <li>SOCKS5 TCP + UDP ASSOCIATE</li>
+      <li>Egress upstream / bind / IPv6 /64</li>
+      <li>Random, sticky, and domain-rule rotation</li>
+      <li>Auth, rate limit, ACL per user</li>
+      <li>Byte quota with real-time enforcement</li>
+      <li>Dashboard + Prometheus</li>
+      <li>Health check &amp; failover</li>
+      <li>Update check &amp; documentation</li>
+    </ul>
+    <a class="cta" href="#beli" data-open-target="beli">Buy license</a>
+    <div class="small">Per-node license. Need more nodes or a white-label build? <a href="#kontak">Contact us</a>.</div>
+  </div>
+
+  <figure class="shot">
+    <img src="dashboard.png" width="1400" height="860" alt="egress-rotator dashboard: per-egress cards with health status, throughput, connections, and bytes" loading="lazy">
+    <figcaption>Built-in dashboard: status, throughput, and per-egress metrics.</figcaption>
+  </figure>
+
+  <section class="why">
+    <h2 class="section">Why Rust, and why it matters for you</h2>
+    <div class="why-grid">
+      <div class="feature">
+        <h3>Safe in front of the internet</h3>
+        <p>Rust rejects buffer overflows and data races at compile time. A gateway that processes untrusted packets must not be an exploit entry point.</p>
+      </div>
+      <div class="feature">
+        <h3>One 5.3 MB binary</h3>
+        <p>Tanpa Node, JVM, atau Python. Copy, run, done — small enough for the cheapest VPS.</p>
+      </div>
+      <div class="feature">
+        <h3>Low memory, stable latency</h3>
+        <p>No garbage collector. Each connection is just an async task with small buffers.</p>
+      </div>
+      <div class="feature">
+        <h3>Real concurrency</h3>
+        <p>Async Tokio: one process serves hundreds of connections without queueing them one by one.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="bench">
+        <thead>
+          <tr><th scope="col">Parallel connections</th><th scope="col">1</th><th scope="col">10</th><th scope="col">100</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Throughput (loopback, laptop)</td><td>~115 MiB/s</td><td>~535 MiB/s</td><td>~490 MiB/s</td></tr>
+          <tr><td>With ACL + quota enabled</td><td>~110 MiB/s</td><td>~490 MiB/s</td><td>~525 MiB/s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Measured with the <code>bench</code> example in the repo (release build, loopback echo). Not a fastest claim: on real networks, upstream bandwidth is the limit.</p>
+  </section>
+
+  <section class="compare">
+    <h2 class="section">Why not the free ones?</h2>
+    <p class="lead">GOST/3proxy are great proxy engines, and Proxifier is a mature desktop client. The difference: they give you primitives; egress-rotator gives you a product assembled for shared egress operations.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">egress-rotator</th><th scope="col">GOST / 3proxy</th><th scope="col">Proxifier</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Shape</td><td class="us">Gateway SOCKS5 server</td><td>Engine proxy server</td><td>Desktop proxy client</td></tr>
+          <tr><td>Pool rotation, sticky, domain rules</td><td class="us">Built in</td><td>Assembled manually</td><td>Per-app rules</td></tr>
+          <tr><td>Auth, ACL per user, kuota, rate limit</td><td class="us">Built in</td><td>None</td><td>None</td></tr>
+          <tr><td>UDP ASSOCIATE relay</td><td class="us">Built in (including upstream)</td><td>Depends on setup</td><td>Client side</td></tr>
+          <tr><td>Dashboard + Prometheus</td><td class="us">Built in</td><td>None</td><td>None</td></tr>
+          <tr><td>Rotasi IPv6 /64</td><td class="us">Built in</td><td>Manual</td><td>Not applicable</td></tr>
+          <tr><td>Price</td><td class="us">$25 one-time</td><td>Free</td><td>$39.95 one-time</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Brief comparison; OSS capabilities depend on configuration. The egress-rotator core engine is written in Rust, its dashboard is static HTML/JS.</p>
+  </section>
+
+  <section class="faq">
+    <h2 class="section">Frequently asked questions</h2>
+    <details>
+      <summary>Is this a proxy service?</summary>
+      <p>No. This is an engine/control plane you run on your own server. Egress IPs still come from your upstreams, EIPs, IPv6, or proxies.</p>
+    </details>
+    <details id="beli">
+      <summary>How do I buy it?</summary>
+      <p>Licenses are sold through online platforms (binary). Prices here are in USD; the sales platform decides which payment methods are available, including local currencies if supported.</p>
+    </details>
+    <details>
+      <summary>Is source code included?</summary>
+      <p>The standard license covers binary use on 1 node. Source or white-label licenses are available separately for OEM.</p>
+    </details>
+    <details>
+      <summary>How do updates work?</summary>
+      <p>The build can check a version manifest (notification only), or you download the latest release. Nothing is executed automatically.</p>
+    </details>
+    <details>
+      <summary>Do you offer refunds?</summary>
+      <p>Refunds follow the sales platform policy and the EULA accepted at purchase.</p>
+    </details>
+  </section>
+</main>
+
+<footer id="kontak">
+  Contact: <a href="mailto:ulquiorra.sciffer4@gmail.com">ulquiorra.sciffer4@gmail.com</a> · © 2026 egress-rotator.
+</footer>
+
+<script>
+(function () {
+  function openTargetDetails(id) {
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (el && el.tagName === "DETAILS") {
+      el.open = true;
+    }
+  }
+
+  document.querySelectorAll("[data-open-target]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      openTargetDetails(link.getAttribute("data-open-target"));
+    });
+  });
+
+  if (window.location.hash) {
+    openTargetDetails(window.location.hash.slice(1));
+  }
+  window.addEventListener("hashchange", function () {
+    openTargetDetails(window.location.hash.slice(1));
+  });
+})();
+</script>
+</body>
+</html>
